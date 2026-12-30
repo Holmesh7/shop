@@ -6,6 +6,11 @@
   'use strict';
 
   var CART_KEY = 'fw_catalog_cart_v1';
+
+  // 重点推荐商品（填商品编号 seq）：角标 + 呼吸金边
+  var HOT_SEQS = [1, 2, 3, 4, 5, 8, 9, 11, 12, 13, 14, 15, 22, 24, 26, 29, 31, 35, 37];
+  var HOT_TEXT = '热门';
+
   var cat = { products: [], cart: {} };  // cart = { productId: qty, ... }
 
   // ---------- DOM ----------
@@ -76,10 +81,12 @@
     list.forEach(function (p) {
       var qty = q(p.id);
       var picked = qty > 0;
+      var hot = HOT_SEQS.indexOf(Number(p.seq)) >= 0;
       html +=
-        '<div class="cat-card' + (picked ? ' cat-picked' : '') + '" data-id="' + p.id + '">' +
+        '<div class="cat-card' + (picked ? ' cat-picked' : '') + (hot ? ' cat-hot' : '') + '" data-id="' + p.id + '">' +
           '<div class="cat-img-wrap"' + (p.image_url ? ' data-act="img"' : '') + '>' +
             renderMedia(p) +
+            (hot ? '<span class="cat-hot-badge">' + HOT_TEXT + '</span>' : '') +
           '</div>' +
           '<div class="cat-info">' +
             '<div class="cat-name">' + escapeHtml(p.name) + '</div>' +

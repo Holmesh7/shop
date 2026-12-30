@@ -338,3 +338,45 @@
 @media (min-width: 960px) {
   .cat-grid { grid-template-columns: repeat(4, 1fr); }
 }
+
+/* ---------- 重点推荐商品：角标 + 呼吸金边 ---------- */
+.cat-card.cat-hot {
+  position: relative;
+  border-color: rgba(212, 160, 23, .8);
+}
+.cat-card.cat-hot::before {
+  content: "";
+  position: absolute; inset: 0; z-index: 2;
+  border-radius: inherit; pointer-events: none;
+  box-shadow: 0 0 0 1.5px rgba(247, 201, 72, .95), 0 6px 20px rgba(212, 160, 23, .18);
+  opacity: .45;
+  animation: catHotBreathe 2.8s ease-in-out infinite;
+}
+@keyframes catHotBreathe {
+  0%, 100% { opacity: .45; }
+  50%      { opacity: 1; }
+}
+
+.cat-hot-badge {
+  position: absolute; top: 7px; left: 7px; z-index: 4;
+  padding: 3px 8px; border-radius: 999px; overflow: hidden;
+  font-size: 10.5px; font-weight: 800; letter-spacing: .5px; color: #fff;
+  background: linear-gradient(115deg, #f9d976 0%, #e8a52a 40%, #b81c22 100%);
+  box-shadow: 0 2px 7px rgba(160, 60, 20, .35);
+}
+.cat-hot-badge::after {
+  content: "";
+  position: absolute; inset: 0; border-radius: inherit;
+  background: linear-gradient(100deg, transparent 25%, rgba(255, 255, 255, .85) 48%, transparent 62%);
+  transform: translateX(-130%);
+  animation: catHotSweep 2.8s ease-in-out infinite;
+}
+@keyframes catHotSweep {
+  0%        { transform: translateX(-130%); }
+  55%, 100% { transform: translateX(130%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cat-card.cat-hot::before { animation: none; opacity: .9; }
+  .cat-hot-badge::after    { animation: none; display: none; }
+}
